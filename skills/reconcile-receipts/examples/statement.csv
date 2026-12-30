@@ -1,0 +1,5 @@
+id,date,merchant,currency,amount,ref,source
+S1,2025-04-02,Example Cafe,USD,12.50,,mock-statement p1 line 1
+S2,2025-04-04,Transit Processor,EUR,24.00,RIDE-43,mock-statement p1 line 2
+S3,2025-04-04,Demo Shop,USD,-5.00,,mock-statement p1 line 3
+S4,2025-04-05,Demo Books,CAD,22.00,,mock-statement p1 line 4

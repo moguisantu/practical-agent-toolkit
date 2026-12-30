@@ -1,0 +1,6 @@
+id,date,merchant,currency,amount,ref,source,basis,subtotal,tax,tip,discount
+R1,2025-04-01,Example Cafe,USD,12.50,,mock-receipts p1,net,10.00,0.50,2,0
+R2,2025-04-01,Example Cafe,USD,12.50,,mock-receipts p2,net,10.00,0.50,2,0
+R3,2025-04-02,Mock Rail,EUR,24.00,RIDE-43,mock-receipts p3,gross,24,4,0,0
+R4,2025-04-03,Demo Shop,USD,-5.00,,mock-receipts p4,,,,,
+R5,2025-04-05,Demo Books,USD,22.00,,mock-receipts p5,net,20,1,0,0
