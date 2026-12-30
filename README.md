@@ -28,6 +28,8 @@ The last command intentionally reports issues (exit 1). For a clean example, rep
 
 Use Python 3.10+ and Node.js 18+. From the repository root run **`python check.py`**. It exercises all three real CLI entry points and component regression suites using temporary, synthetic inputs. No pip/npm downloads or network needed. Optional: `python check.py --browser` also checks the two HTML interfaces using locally installed Python Playwright and Chromium; set `CHROMIUM_EXECUTABLE` if needed.
 
+The CI entry point `python tests/test_check_output.py` runs that same full check with a simulated Windows code-page-1252 output pipe and verifies the Chinese text survives as UTF-8. 旧编码终端的验收覆盖真实子工具输出，不会把汉字改成问号。
+
 ### Privacy, status & license / 隐私、状态与授权
 
 实验性工具，不代表已验证真实用户需求。选择的通知、字幕和工程名有可能出现在导出的报告中；**本地生成不代表适合公开转发**。本仓不包含真实通知、录音、用户生成的报告、实验室代码或第三方固件。示例 WAV 由脚本临时生成，不随仓库分发。

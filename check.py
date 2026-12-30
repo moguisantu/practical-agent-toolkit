@@ -61,4 +61,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Child output is decoded as UTF-8 above. Windows CI pipes may default
+    # to a legacy code page; forwarding Mandarin text must be lossless.
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     main()
