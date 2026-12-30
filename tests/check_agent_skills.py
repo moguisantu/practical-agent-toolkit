@@ -14,7 +14,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("document-revision-diff", "reconcile-receipts", "redact-support-logs")
+SKILLS = ("document-revision-diff", "reconcile-receipts", "redact-support-logs",
+          "verify-source-citations", "validate-ai-json", "check-git-test-evidence")
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}
 
@@ -79,6 +80,9 @@ def main():
             installed = Path(path)/".agents"/"skills"/name
             shutil.copytree(folder, installed, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             validate(installed)
+            if name == "check-git-test-evidence" and os.name != "posix":
+                print("SKIP execution: check-git-test-evidence is POSIX only; metadata and installed copy validated", flush=True)
+                continue
             print("CHECK " + name, flush=True)
             result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
                                     cwd=installed, env=ENV, capture_output=True, timeout=180)

@@ -1,0 +1,10 @@
+{
+  "citations": [
+    {"id":"correct","source":"trial","page":1,"claim":"Weekday parcel pickup was extended.","quote":"extended parcel pickup on weekdays only"},
+    {"id":"overclaim","source":"trial","page":1,"claim":"The pilot extended weekend pickup.","quote":"extended parcel pickup on weekdays only"},
+    {"id":"bad-page","source":"trial","page":1,"quote":"seven returns before noon"},
+    {"id":"repeated","source":"trial","quote":"Bring the blue collection card."},
+    {"id":"no-text","source":"trial","claim":"The pilot improved satisfaction."},
+    {"id":"url-only","source":"other","url":"https://example.invalid/fictional-trial","quote":"ten additional returns"}
+  ]
+}

@@ -1,4 +1,4 @@
-name: Check the three tools
+name: Check local tools and agent skills
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -26,5 +26,7 @@ jobs:
       - name: Install the optional PDF test reader on Python 3.13
         if: matrix.python == '3.13'
         run: 'python -m pip install --require-hashes --only-binary=:all: --no-deps -r tests/requirements-pdf-test.txt'
-      - name: Validate the three local agent skills and run standalone tests
+      - name: Install pinned JSON Schema test dependencies
+        run: 'python -m pip install --require-hashes --only-binary=:all: -r tests/requirements-json-test.txt'
+      - name: Validate local agent skills and run standalone tests
         run: python tests/check_agent_skills.py

@@ -1,16 +1,28 @@
 # Practical Agent Toolkit / 实用小工具集
 
-Three portable Agent Skills and three small local-first tools that work on files you choose. No accounts, external model calls or agent platform required. The tools include a project handoff checker, notice comparison and teaching-recording review. The installable skills cover receipts, document revisions and support logs. Examples are synthetic.
+Six portable Agent Skills and three small local-first tools that work on files you choose. No accounts, external model calls or agent platform required. The tools include a project handoff checker, notice comparison and teaching-recording review. The installable skills cover everyday workflows and evidence-based checks for AI-generated outputs. Examples are synthetic.
 
 ## Agent Skills / 可安装技能（MIT）
 
 Portable [Agent Skills](https://agentskills.io/specification) for recurring practical tasks. Each skill includes its instructions, standalone scripts, MIT notice and runnable synthetic tests. No built-in cloud integration or account access.
+
+### Everyday workflows / 日常任务
 
 | Skill | Real use case / 实际场景 | Example request / 示例 |
 | --- | --- | --- |
 | [Reconcile receipts](skills/reconcile-receipts/SKILL.md) | Receipt reconciliation, expense report matching, duplicate/ambiguous card charges, currency and receipt totals / 收据报销对账、同额消费与小票金额核算 | “Match my receipts with this posted card statement and show unresolved items.” / “核对这两份流水，列出没对上的收据。” |
 | [Document revision diff](skills/document-revision-diff/SKILL.md) | Compare two PDF, DOCX, Markdown or text versions; quote deadlines, amounts and obligations with source locations / 课件大纲、手册、新旧政策和条款差异 | “Compare the old and new syllabus and quote what changed with page or line evidence.” / “这两个版本改了哪些截止日期和金额？” |
 | [Redact support logs](skills/redact-support-logs/SKILL.md) | Privacy-preserving diagnostic outline from curl/HTTP, SSH and Python tracebacks; omit unknown text, not a general anonymizer / 日志脱敏、排错分享前隐藏凭据 | “Make a local diagnostic outline from these SSH errors before I share my bug report.” / “帮我把日志整理成不暴露令牌和路径的排错摘要。” |
+
+### AI output verification / AI 产出核验
+
+Three companion skills for checking evidence and contracts before trusting a generated answer or integrating generated code.
+
+| Skill | Real use case / 实际场景 | Example request / 示例 |
+| --- | --- | --- |
+| [Verify source citations](skills/verify-source-citations/SKILL.md) | Verify quoted citations and locators in generated writing against authorized local source snapshots. Does not prove a claim true. / 核对 AI 引文、原文和页码，区分找到文字与证实结论。 | “Check whether the quoted passage actually appears on the cited page.” / “核对这份 AI 报告的引文和页码，哪些还缺依据？” |
+| [Validate AI JSON](skills/validate-ai-json/SKILL.md) | Check structured LLM output, duplicate keys, trailing text and JSON Schema constraints. No coercion or guessing. / AI 结构化输出格式、字段缺失与类型校验。 | “Validate these tool arguments against my JSON Schema and identify the first invalid field.” / “按给定契约检查这段 JSON，别替我编造缺失字段。” |
+| [Check Git test evidence](skills/check-git-test-evidence/SKILL.md) | Compare committed Git snapshots and inspect local test receipts or CI exports. A matching receipt is a statement, not independently executed tests. Linux/macOS/WSL only. / 核对提交变化与 CI、测试记录，区分跳过、旧提交、未验证。 | “AI says tests passed. Which commit and test step does this receipt actually cover?” / “这条 CI 是不是测的当前提交？哪些测试跳过了？” |
 
 ### Install / 安装
 
@@ -21,7 +33,7 @@ gh skill preview moguisantu/practical-agent-toolkit reconcile-receipts
 gh skill install moguisantu/practical-agent-toolkit reconcile-receipts --agent codex --scope project
 ```
 
-Replace `reconcile-receipts` with either of the other two exact skill names. For reproducible installation, use the desired repository commit SHA as an explicit `--pin` value. Alternatively, download the source archive, inspect and copy the **whole** chosen `skills/<name>/` directory to your project's `.agents/skills/<name>/` (or `~/.agents/skills/<name>/` for personal use). Do not overwrite an existing skill without review. In Codex, invoke `$reconcile-receipts` explicitly if it is not selected automatically. Other hosts have their own installation paths; consult their docs. A plain checkout in `skills/` is not itself an installed Codex skill.
+Replace `reconcile-receipts` with any of the six exact skill names shown above. For reproducible installation, use the desired repository commit SHA as an explicit `--pin` value. Alternatively, download the source archive, inspect and copy the **whole** chosen `skills/<name>/` directory to your project's `.agents/skills/<name>/` (or `~/.agents/skills/<name>/` for personal use). Do not overwrite an existing skill without review. In Codex, invoke `$reconcile-receipts` explicitly if it is not selected automatically. Other hosts have their own installation paths; consult their docs. A plain checkout in `skills/` is not itself an installed Codex skill.
 
 中文：安装前阅读整个技能目录；在自己的 Git 项目内运行安装命令，或下载后复制选中的完整技能目录到项目的 `.agents/skills/`。不要只复制 SKILL.md，因为会漏掉本地代码。重新载入后可用 `$技能英文名` 显式调用。无需上传个人收据、私密文档或原始日志到公开仓库。
 
@@ -29,13 +41,19 @@ Sources: [GitHub CLI skill installation](https://cli.github.com/manual/gh_skill_
 
 ### Verify / 验收
 
-Run from the repository root (Python 3.10+, plus optional `pypdf` for selectable-text PDF tests):
+Run from the repository root (Python 3.10+). Git test evidence requires system Git on POSIX. The JSON syntax checker has no extra dependency; schema validation uses the separate pinned dependencies below. Install these test dependencies only inside an appropriate environment. The hash-locked test file covers CPython 3.10/3.12/3.13 on x86-64 Linux and Windows; on other platforms use the skill’s own requirements with a supported local Python environment.
+
+```sh
+python -m pip install --require-hashes --only-binary=:all: -r tests/requirements-json-test.txt
+```
+
+Optional `pypdf` enables selectable-text PDF tests. Then run:
 
 ```sh
 python tests/check_agent_skills.py
 ```
 
-This validates the shipped frontmatter, checks standalone MIT notices and relative references, copies each skill into an isolated project skill directory, and runs its unit and CLI tests. PDF extraction requires `pypdf` separately; scanned pages and OCR are intentionally out of scope. The CI also runs PDF tests with the pinned optional reader on Python 3.13. No real receipts, documents, logs or credentials are bundled. Automated checks do not certify an agent's future reasoning, document completeness, reconciliation correctness for unreviewed data, or the safety of publishing a redacted file.
+This validates the shipped frontmatter, checks standalone MIT notices and relative references, copies each skill into an isolated project skill directory, and runs its supported unit and CLI tests. The Git evidence checker is intentionally not executed on native Windows (where only its metadata/copy are checked); use WSL for that skill. Citation checking accepts stable, trusted local text snapshots; link-free directory descriptors are used only on platforms that support them, and the checker is not a concurrent-filesystem sandbox. PDF extraction requires `pypdf` separately; scanned pages and OCR are intentionally out of scope. The CI also runs PDF tests with the pinned optional reader on Python 3.13. No real receipts, documents, logs, citation sources, model outputs, test receipts or credentials are bundled. Automated checks do not certify an agent's future reasoning, document completeness, reconciliation correctness for unreviewed data, the safety of publishing a redacted file, the factual truth of a citation/JSON report, or whether an unauthenticated test receipt is genuine.
 
 ## Three local tools / 原有三个离线工具
 
