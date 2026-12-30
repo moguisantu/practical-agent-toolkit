@@ -1,0 +1,6 @@
+# Release scope and acknowledgements / 发布范围与归属
+
+* Original source, documentation and synthetic fixtures in `notice-diff/`, `math-listening-review/` and `uv-handoff-check/` are distributed under the root [MIT license](LICENSE).
+* `math-listening-review/review.py` can consume selected JSON fields from [ttsproof](https://github.com/Mormolykos/ttsproof), an independent upstream project by **Panagiotis Gkilis**. Reference version: [0.4.0 project metadata](https://github.com/Mormolykos/ttsproof/blob/4f88adf8351cb016fed36d7bf32d056f9b9f4744/pyproject.toml), commit `4f88adf8351cb016fed36d7bf32d056f9b9f4744`. The upstream [MIT notice](https://github.com/Mormolykos/ttsproof/blob/4f88adf8351cb016fed36d7bf32d056f9b9f4744/LICENSE) is preserved verbatim in [licenses/ttsproof-MIT.txt](licenses/ttsproof-MIT.txt). No upstream implementation, media or models are redistributed, imported or modified. This adapter is not an upstream release or endorsement.
+* Python, Node.js and browsers are supplied separately. Python Playwright and Chromium are optional test tools, not bundled. GitHub-hosted CI refers to external setup actions under their respective terms; no action code is vendored.
+* 只发布上述原创通用工具与合成夹具，不分发真实通知、课程音轨或字幕、私人报告、实验室工程、厂商 SDK、账户数据或其他原型。Keil / µVision 等名称仅用于说明兼容格式。

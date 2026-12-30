@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project><SchemaVersion>2.1</SchemaVersion><Targets><Target><TargetName>Debug</TargetName>
+<TargetOption><TargetCommonOption><OutputDirectory>.\Objects\Debug\</OutputDirectory><OutputName>demo</OutputName></TargetCommonOption>
+<TargetArmAds><Cads><VariousControls><IncludePath>..\Firmware\Inc</IncludePath></VariousControls></Cads></TargetArmAds></TargetOption>
+<Groups><Group><GroupName>App</GroupName><Files><File><FileName>main.c</FileName><FileType>1</FileType><FilePath>..\Firmware\Src\main.c</FilePath></File></Files></Group></Groups>
+</Target></Targets></Project>

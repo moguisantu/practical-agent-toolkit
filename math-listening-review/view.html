@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; img-src 'none'; base-uri 'none'"><title>听题 · 中文数学配音复核</title>
+<style>*{box-sizing:border-box}body{background:#f7f6f1;color:#142c37;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:980px;margin:auto;padding:24px 18px}h1{font-size:clamp(28px,6vw,52px);line-height:1.1;margin:.3em 0}h2{font-size:18px;margin:.4em 0}small{color:#435965}section,article{padding:17px;background:white;border:1px solid #cbd4d4;border-radius:12px;margin:12px 0}.top{padding:8px 0;color:#14645a;font-weight:700}p{margin:8px 0}button,select,input{font:inherit;max-width:100%}button,select{border:1px solid #8ba2a5;background:#fff;border-radius:7px;padding:6px 12px;margin:3px;color:#142c37;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.flag{background:#ffe9d5;color:#823300;padding:3px 9px;border-radius:5px}.token{display:inline-block;margin:2px;padding:3px 8px;background:#e7f2ed;color:#17483c;border-radius:5px}.risk{background:#ffefdd;color:#723105}audio{display:block;width:100%;margin-top:9px}article{scroll-margin-top:6px}label{display:inline-block;max-width:100%;margin:3px}#status{font-weight:650}#ap{width:100%}#pick{width:100%;min-width:0}article,section{overflow-wrap:anywhere}summary{cursor:pointer}</style>
+<main><div class="top">听题 / 本地复核单</div><h1>先听最可能改题意的那一句。</h1><p>标记是文字线索，不是发音判决。即使识别与原稿一致，也可能有读错、卡顿或语调问题。未命中不等于没有问题。</p>
+<section><label><b>选择生成报告时使用的 WAV：</b> <input id="pick" type="file" accept=".wav,audio/wav"></label><div id="status" role="status">未选择文件。内容仅在浏览器处理。</div><audio id="ap" controls></audio></section>
+<section><div id="stats"></div><label>筛选 <select id="filter"><option>全部</option><option>优先试听</option><option>建议抽听</option><option>常规</option></select></label><button id="exp">导出我的复核记录</button><small>勾选仅在本页会话保留，关页前先导出。</small></section><div id="list"></div></main>
+<script id="data" type="application/json">@@DATA@@</script><script>
+const d=JSON.parse(document.querySelector('#data').textContent), q=s=>document.querySelector(s), dec={}, ap=q('#ap');let end=null, u=null,ok=false,epoch=0,timer=null;
+const mk=(tag,txt,cls)=>{let a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(cls)a.className=cls;return a};
+const ts=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0')+'.'+String(t%1000).padStart(3,'0');
+function stopAtEnd(){if(end!==null && ap.currentTime*1000>=end){ap.pause();end=null;clearTimeout(timer)}}
+ap.addEventListener('timeupdate',stopAtEnd);ap.addEventListener('play',()=>{clearTimeout(timer);if(end!==null)timer=setTimeout(stopAtEnd, Math.max(0,(end-ap.currentTime*1000)/ap.playbackRate))});
+ap.addEventListener('pause',()=>clearTimeout(timer));
+q('#pick').onchange=async()=>{const my=++epoch;ok=false;end=null;ap.pause();if(u)URL.revokeObjectURL(u);ap.removeAttribute('src');ap.load();paint();
+ let f=q('#pick').files[0];if(!f){q('#status').textContent='未选择 WAV。';return}
+ try{if(f.size!==d.wav_size)throw Error('文件大小与原音轨不符');if(!globalThis.crypto?.subtle)throw Error('浏览器不能验证音轨；请在支持 Web Crypto 的桌面浏览器打开本地文件');
+ let h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(my!==epoch)return;if(h!==d.wav_sha256)throw Error('音轨内容校验不符');u=URL.createObjectURL(f);ap.src=u;ap.load();ok=true;q('#status').textContent='原音轨已匹配，可以按句试听。'}
+ catch(e){if(my!==epoch)return;q('#status').textContent='无法播放：'+e.message}paint()};
+async function play(r){if(!ok)return;end=r.end_ms;ap.currentTime=r.start_ms/1000;try{await ap.play()}catch{q('#status').textContent='播放器未启动，请点击上方播放按钮。'}}
+function paint(){let l=q('#list');l.replaceChildren();let stats={};for(let r of d.rows){stats[r.priority]=(stats[r.priority]||0)+1;if(q('#filter').value!=='全部'&&q('#filter').value!==r.priority)continue;
+ let a=mk('article'),head=mk('h2','#'+r.id+'　'+ts(r.start_ms)+' ↔ '+ts(r.end_ms));a.append(head,mk('small',r.priority,r.priority==='优先试听'?'flag':''),mk('p','画面：'+r.caption));
+ if(r.spoken)a.append(mk('p','配音稿：'+r.spoken));a.append(mk('p','识别：'+(r.asr??'未提供，不作比对')));
+ for(const h of r.hits){let t=mk('span',h.token+' · '+h.lexical,'token'+(h.lexical==='转写未见建议读法'?' risk':''));a.append(t)}
+ if(r.hits.length){let more=mk('details');more.append(mk('summary','该听什么？'));for(const h of r.hits)more.append(mk('div',h.token+'：'+h.hint+(h.forms.length?'。参考读法：'+h.forms.join(' / '):'。需结合语境')));a.append(more)}
+ let b=mk('button','▶ 试听这句');b.disabled=!ok;b.onclick=()=>play(r);
+ let s=mk('select');s.setAttribute('aria-label','第'+r.id+'句复核结果');for(let name of ['未听','听过：未发现问题','需重录','听不准'])s.append(mk('option',name));s.value=dec[r.id]||'未听';s.onchange=()=>dec[r.id]=s.value;a.append(b,s);l.append(a)}
+ q('#stats').textContent=d.rows.length+' 段　'+Object.entries(stats).map(([k,v])=>k+' '+v).join(' / ')}
+q('#filter').onchange=paint;q('#exp').onclick=()=>{let a=mk('a');let u=URL.createObjectURL(new Blob([JSON.stringify({audio_sha256:d.wav_sha256,decisions:d.rows.map(r=>({id:r.id,start_ms:r.start_ms,end_ms:r.end_ms,decision:dec[r.id]||'未听'}))},null,2)],{type:'application/json'}));a.href=u;a.download='human-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};paint();
+</script></html>

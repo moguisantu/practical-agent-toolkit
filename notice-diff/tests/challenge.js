@@ -1,0 +1,1 @@
+const{compare}=require("../scripts/engine"),assert=require("node:assert/strict"),cases=require("./challenge.json");const result={};for(const [name,old,next,want] of cases){const r=compare({old,next});assert.equal(r.kind,want,name);result[r.kind]=(result[r.kind]||0)+1;}console.log(JSON.stringify({additionalCases:cases.length,result}));

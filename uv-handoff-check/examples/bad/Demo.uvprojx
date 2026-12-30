@@ -1,0 +1,5 @@
+<Project><Targets>
+<Target><TargetName>Debug</TargetName><TargetOption><TargetCommonOption><OutputDirectory>.\Objects\</OutputDirectory><OutputName>demo</OutputName></TargetCommonOption><TargetArmAds><Cads><VariousControls><IncludePath>MissingInc;C:\Example\Pack</IncludePath></VariousControls></Cads></TargetArmAds></TargetOption>
+<Groups><Group><Files><File><FilePath>src\main.c</FilePath></File><File><FilePath>Src\startup.s</FilePath></File><File><FilePath>..\outside.c</FilePath></File></Files></Group></Groups></Target>
+<Target><TargetName>Release</TargetName><TargetOption><TargetCommonOption><OutputDirectory>Objects/</OutputDirectory><OutputName>DEMO</OutputName></TargetCommonOption></TargetOption></Target>
+</Targets></Project>

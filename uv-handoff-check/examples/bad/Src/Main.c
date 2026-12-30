@@ -1,0 +1,1 @@
+/* Synthetic filename fixture. */

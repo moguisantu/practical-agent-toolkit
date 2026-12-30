@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+demo-input/
+demo-output/
+# Local recordings, transcripts and review outputs are not project examples.
+demo-out/
+*.wav
+*.srt
+review.json
+review.html
