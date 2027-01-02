@@ -1,0 +1,38 @@
+name: Reproducible problem or real workflow feedback
+description: Share a minimal sanitized example of a handoff or tool behavior.
+title: "[Feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Do not attach private firmware, class assignments, credentials,
+        real financial records, recordings, or a report with sensitive paths.
+        Use synthetic inputs. Please use SECURITY.md for sensitive security issues.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and exact version or commit
+      placeholder: "uvhandoff 0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, runtime and (for Keil) toolchain
+      placeholder: "Windows 11, Python 3.12, C51"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What task are you actually trying to complete?
+      description: What is useful or missing? Do not include private data.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction, exact command, expected and observed result
+      description: For a path issue include the relevant small XML field and dummy directory layout. Distinguish an actual build from a preflight.
+    validations:
+      required: true

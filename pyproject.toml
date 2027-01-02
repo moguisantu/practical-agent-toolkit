@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "practical-keil-handoff"
+version = "0.2.0"
+description = "Offline, read-only handoff preflight for Keil C51 and MDK projects"
+readme = "uv-handoff-check/README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["keil", "uvision", "8051", "stm32", "embedded", "handoff"]
+
+[project.urls]
+Homepage = "https://github.com/moguisantu/practical-agent-toolkit"
+Documentation = "https://github.com/moguisantu/practical-agent-toolkit/tree/main/uv-handoff-check"
+Issues = "https://github.com/moguisantu/practical-agent-toolkit/issues"
+
+[project.scripts]
+uvhandoff = "uvhandoff:main"
+keil-handoff = "uvhandoff:main"
+
+[tool.setuptools]
+py-modules = ["uvhandoff"]
+package-dir = {"" = "uv-handoff-check"}

@@ -2,6 +2,34 @@
 
 Six portable Agent Skills and three small local-first tools that work on files you choose. No accounts, external model calls or agent platform required. The tools include a project handoff checker, notice comparison and teaching-recording review. The installable skills cover everyday workflows and evidence-based checks for AI-generated outputs. Examples are synthetic.
 
+## Keil handoff checker / Keil 工程交接体检
+
+Before sending a Keil project to a colleague or opening it on another computer,
+check whether the handoff contains its referenced sources, include directories
+and active linker files. Supports C51 `.uvproj` (8051) and MDK `.uvprojx` (Arm)
+without installing Keil or opening a board.
+
+**Install (Python 3.10+)** from a downloaded release archive or a local
+checkout. From the repository root, in an activated virtual environment:
+
+```sh
+python -m pip install .
+uvhandoff --version
+uvhandoff path/to/unpacked-project --fail-on warning
+uvhandoff path/to/unpacked-project --json
+```
+
+The source-only version remains zero-install: `python uv-handoff-check/uvhandoff.py ...`.
+The package installs just this checker (the other tools and skills stay
+standalone). No PyPI publication is assumed. Sample reports: run
+`uvhandoff uv-handoff-check/examples/c51` for C51 or
+`uvhandoff uv-handoff-check/examples/good` for MDK.
+
+[User guide](uv-handoff-check/README.md) ·
+[中文使用说明](uv-handoff-check/README.zh-CN.md) ·
+[Reproduce the public sample scan](docs/keil-acceptance.md).
+This is a preflight, not a compilation result or firmware certification.
+
 ## Agent Skills / 可安装技能（MIT）
 
 Portable [Agent Skills](https://agentskills.io/specification) for recurring practical tasks. Each skill includes its instructions, standalone scripts, MIT notice and runnable synthetic tests. No built-in cloud integration or account access.
@@ -61,7 +89,7 @@ This validates the shipped frontmatter, checks standalone MIT notices and relati
 | --- | --- | --- |
 | [Notice Diff / 通知对照台](notice-diff/README.md) | Paste two short, labeled Chinese notices. See old/new values with the source phrases; unclear updates are held for review. | Does not read group chats or write to a real calendar. A matching title does not establish event identity. |
 | [Math Listening Review / 听题](math-listening-review/README.md) | Turn a timed SRT, PCM WAV and optional cue-aligned transcript into an offline listening queue. Jump straight to a sentence with a possible negative-sign or terminology change. | Does not generate or transcribe audio, judge pronunciation, or certify that an unflagged phrase is correct. |
-| [UV Handoff Check / Keil 工程交接体检](uv-handoff-check/README.md) | Scan an unpacked `.uvprojx` project for missing files, mismatched path case and conflicting output directories. | Does not compile, check vendor packs or prove that firmware will run. |
+| [UV Handoff Check / Keil 工程交接体检](uv-handoff-check/README.md) | Scan an unpacked C51 `.uvproj` or MDK `.uvprojx` for absent paths, linker files, mismatched case, target metadata and conflicting output directories. | Does not compile, resolve vendor packs or prove that firmware will run. |
 
 ### Try it / 马上试用
 
@@ -84,6 +112,10 @@ The last command intentionally reports issues (exit 1). For a clean example, rep
 Use Python 3.10+ and Node.js 18+. From the repository root run **`python check.py`**. It exercises all three real CLI entry points and component regression suites using temporary, synthetic inputs. No pip/npm downloads or network needed. Optional: `python check.py --browser` also checks the two HTML interfaces using locally installed Python Playwright and Chromium; set `CHROMIUM_EXECUTABLE` if needed.
 
 The CI entry point `python tests/test_check_output.py` runs that same full check with a simulated Windows code-page-1252 output pipe and verifies the Chinese text survives as UTF-8. 旧编码终端的验收覆盖真实子工具输出，不会把汉字改成问号。
+
+## Feedback / 反馈与维护
+
+If a real handoff is blocked by a missing path or a false warning, report a small synthetic reproduction via [Issues](https://github.com/moguisantu/practical-agent-toolkit/issues). See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and the [Changelog](CHANGELOG.md). The project does not collect usage telemetry. External validation and feedback must be real; do not infer adoption from test fixtures.
 
 ### Privacy, status & license / 隐私、状态与授权
 
