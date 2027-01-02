@@ -1,0 +1,8 @@
+# Source distribution contains the standalone Keil tool and its fixtures/tests.
+# The other tools/skills remain available in the full repository checkout.
+include LICENSE
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include docs/keil-acceptance.md
+recursive-include uv-handoff-check *.py *.md *.uvproj *.uvprojx *.c *.h *.a51 *.lin
+prune tests
+global-exclude *.py[cod]

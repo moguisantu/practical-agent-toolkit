@@ -9,3 +9,8 @@ demo-out/
 *.srt
 review.json
 review.html
+
+# Local package builds (the installed CLI has no runtime dependencies).
+build/
+dist/
+*.egg-info/

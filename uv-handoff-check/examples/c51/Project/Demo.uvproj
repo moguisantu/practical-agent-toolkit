@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project><Targets>
+  <Target><TargetName>Demo51</TargetName><ToolsetName>MCS-51</ToolsetName>
+    <TargetOption>
+      <TargetCommonOption>
+        <Device>STC89C52RC</Device><Vendor>STC</Vendor>
+        <OutputDirectory>.\Objects</OutputDirectory><OutputName>demo51</OutputName>
+      </TargetCommonOption>
+      <Target51>
+        <C51><VariousControls><IncludePath>..\inc</IncludePath></VariousControls></C51>
+        <Ax51><VariousControls><IncludePath>..\inc</IncludePath></VariousControls></Ax51>
+        <Lx51><useFile>1</useFile><LinkerCmdFile>..\link\custom.lin</LinkerCmdFile></Lx51>
+      </Target51>
+    </TargetOption>
+    <Groups><Group><GroupName>Demo</GroupName><Files>
+      <File><FileName>main.c</FileName><FileType>1</FileType><FilePath>..\src\main.c</FilePath></File>
+      <File><FileName>startup.a51</FileName><FileType>2</FileType><FilePath>..\src\startup.a51</FilePath></File>
+    </Files></Group></Groups>
+  </Target>
+</Targets></Project>
